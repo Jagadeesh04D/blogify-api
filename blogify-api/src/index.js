@@ -1,16 +1,9 @@
-const express = require("express");
+import express from "express";
+import router from "./routes/index.js";
+
 const app = express();
-const postsController = require("./controllers/posts.controller");
 
-// Middleware
 app.use(express.json());
+app.use("/api/v1", router);
 
-// Routes
-app.get("/api/v1/posts", postsController.getAllPosts);
-app.get("/api/v1/posts/:id", postsController.getPostById);
-
-// Server
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+export default app;

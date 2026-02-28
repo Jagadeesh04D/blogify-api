@@ -12,3 +12,11 @@ exports.getPostById = (req, res) => {
     data: { message: `Fetching post with ID: ${id}` }
   });
 };
+
+export const getPosts = (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Posts fetched successfully",
+    data: []
+  });
+};
